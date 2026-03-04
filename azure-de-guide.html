@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azure Senior Data Engineer — Self-Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d47;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --danger: #ef4444;
+    --card-glow: rgba(0,212,255,0.06);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar-logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sidebar-logo h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .sidebar-logo .sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  nav { padding: 16px 0; flex: 1; }
+  .nav-section { margin-bottom: 4px; }
+  .nav-section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 8px 24px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 24px;
+    cursor: pointer;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.18s;
+    border-left: 2px solid transparent;
+    text-decoration: none;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+  .nav-item .num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    min-width: 18px;
+  }
+  .sidebar-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* MAIN */
+  #main {
+    margin-left: 280px;
+    flex: 1;
+    max-width: 100%;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky;
+    top: 0;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+  }
+  .topbar-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .tab-btn {
+    padding: 7px 18px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.5px;
+  }
+  .tab-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+  .topbar-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent3);
+    letter-spacing: 1px;
+  }
+
+  /* CONTENT */
+  .content-panel { display: none; }
+  .content-panel.active { display: block; }
+
+  /* HERO */
+  .hero {
+    padding: 60px 40px 40px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--bg) 0%, #0d1526 60%, #0a1420 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    max-width: 700px;
+  }
+  .hero h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    color: #94a3b8;
+    max-width: 580px;
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-stat .val {
+    font-family: 'Space Mono', monospace;
+    font-size: 24px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .hero-stat .lbl {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* SECTION */
+  .section {
+    padding: 48px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(124,58,237,0.12);
+    border: 1px solid rgba(124,58,237,0.3);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+    max-width: 600px;
+  }
+
+  /* CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .card:hover { border-color: rgba(0,212,255,0.3); background: var(--surface2); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .card:hover::before { opacity: 1; }
+  .card-icon { font-size: 24px; margin-bottom: 10px; }
+  .card-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .card-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .doc-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.12);
+    transition: all 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .doc-link:hover { background: rgba(0,212,255,0.12); border-color: var(--accent); color: #fff; }
+  .doc-link .link-icon { font-size: 10px; flex-shrink: 0; }
+
+  /* TAG BADGES */
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .tag-blue { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .tag-purple { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+  .tag-green { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.2); }
+  .tag-yellow { background: rgba(245,158,11,0.1); color: var(--accent4); border: 1px solid rgba(245,158,11,0.2); }
+  .tag-red { background: rgba(239,68,68,0.1); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); }
+
+  /* TRADEOFF TABLE */
+  .tradeoff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+  .tradeoff-table th {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tradeoff-table td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    color: #cbd5e1;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .tradeoff-table tr:hover td { background: rgba(0,212,255,0.03); }
+  .win { color: var(--accent3); }
+  .lose { color: var(--danger); }
+
+  /* ARCHITECTURE DIAGRAM */
+  .arch-diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 16px 0;
+    overflow-x: auto;
+    line-height: 1.9;
+  }
+  .arch-diagram .layer { color: var(--accent); }
+  .arch-diagram .arrow { color: var(--accent2); }
+  .arch-diagram .note { color: var(--muted); font-size: 10px; }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-preview { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); color: #fcd34d; }
+  .alert-tip { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); color: #6ee7b7; }
+  .alert-danger { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
+
+  /* ACCORDION */
+  .accordion { margin: 12px 0; }
+  .acc-header {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    font-size: 14px;
+    color: #cbd5e1;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .acc-header:hover { border-color: rgba(0,212,255,0.3); color: var(--accent); }
+  .acc-header .chevron { transition: transform 0.2s; color: var(--muted); font-size: 12px; }
+  .acc-header.open { border-color: rgba(0,212,255,0.3); color: var(--accent); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .acc-header.open .chevron { transform: rotate(180deg); }
+  .acc-body {
+    display: none;
+    background: var(--surface);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-top: none;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+  .acc-body.open { display: block; }
+  .acc-body ul { padding-left: 16px; margin: 8px 0; }
+  .acc-body li { margin-bottom: 4px; }
+  .acc-body strong { color: var(--text); }
+
+  /* PRICING CALCULATOR */
+  #pricing-panel { padding: 48px 40px; }
+  .calc-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .calc-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    max-width: 1100px;
+  }
+  @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .calc-section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .input-row label {
+    font-size: 13px;
+    color: #94a3b8;
+    flex: 1;
+    line-height: 1.4;
+  }
+  .input-row label span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+  .input-row input[type="number"], .input-row select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 7px 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    width: 120px;
+    text-align: right;
+    transition: border-color 0.15s;
+  }
+  .input-row input[type="number"]:focus, .input-row select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .input-row select { width: 150px; text-align: left; }
+
+  .result-box {
+    background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(124,58,237,0.08));
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+  .result-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .result-rows { display: flex; flex-direction: column; gap: 10px; }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-row .r-label { color: #94a3b8; }
+  .result-row .r-val {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .result-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0,212,255,0.2);
+  }
+  .result-total .t-label {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: #fff;
+  }
+  .result-total .t-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .verify-note {
+    font-size: 11px;
+    color: var(--accent4);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* RESOURCES TABLE */
+  .resources-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .resource-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .resource-item:hover { border-color: rgba(0,212,255,0.3); background: var(--surface2); transform: translateX(3px); }
+  .resource-item .r-icon { font-size: 18px; flex-shrink: 0; }
+  .resource-item .r-content { flex: 1; min-width: 0; }
+  .resource-item .r-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .resource-item .r-url { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .resource-item .r-badge { font-family: 'Space Mono', monospace; font-size: 9px; padding: 3px 7px; border-radius: 3px; white-space: nowrap; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: #94a3b8; padding: 8px 12px;
+    background: var(--surface2); border-radius: 6px; border-left: 2px solid var(--border);
+  }
+  .checklist li .ck-icon { flex-shrink: 0; margin-top: 2px; }
+  .check-input { width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; margin-top: 2px; flex-shrink: 0; }
+  .checklist li.done { opacity: 0.5; text-decoration: line-through; }
+
+  /* TWO COLUMN */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0; }
+  @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* INLINE CODE */
+  code {
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar { background: var(--border); border-radius: 99px; height: 4px; margin: 4px 0; }
+  .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* SEPARATOR */
+  .sep { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* GLOW CARDS */
+  .glow-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 12px 0;
+  }
+  .glow-card.blue { border-color: rgba(0,212,255,0.2); box-shadow: 0 0 20px rgba(0,212,255,0.05); }
+  .glow-card.purple { border-color: rgba(124,58,237,0.2); box-shadow: 0 0 20px rgba(124,58,237,0.05); }
+  .glow-card.green { border-color: rgba(16,185,129,0.2); box-shadow: 0 0 20px rgba(16,185,129,0.05); }
+  .glow-card-title { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .glow-card.purple .glow-card-title { color: #a78bfa; }
+  .glow-card.green .glow-card-title { color: var(--accent3); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="label">Azure DE Guide</div>
+    <h1>Senior Data<br>Engineer Path</h1>
+    <div class="sub">Microsoft Fabric · ADF · ADLS Gen2</div>
+  </div>
+  <nav>
+    <div class="nav-section">
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-item active" onclick="showPanel('overview'); setActive(this)">
+        <span class="num">⌂</span> Dashboard
+      </a>
+      <a class="nav-item" onclick="showPanel('pricing'); setActive(this)">
+        <span class="num">$</span> Pricing Calculator
+      </a>
+      <a class="nav-item" onclick="showPanel('resources'); setActive(this)">
+        <span class="num">↗</span> All Resources
+      </a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Curriculum</div>
+      <a class="nav-item" onclick="showPanel('part1'); setActive(this)">
+        <span class="num">01</span> Senior DE Mindset
+      </a>
+      <a class="nav-item" onclick="showPanel('part2'); setActive(this)">
+        <span class="num">02</span> Stack Trade-offs
+      </a>
+      <a class="nav-item" onclick="showPanel('part3'); setActive(this)">
+        <span class="num">03</span> Architecture Patterns
+      </a>
+      <a class="nav-item" onclick="showPanel('part4'); setActive(this)">
+        <span class="num">04</span> Data Contracts
+      </a>
+      <a class="nav-item" onclick="showPanel('part5'); setActive(this)">
+        <span class="num">05</span> Orchestration
+      </a>
+      <a class="nav-item" onclick="showPanel('part6'); setActive(this)">
+        <span class="num">06</span> Cost Optimization
+      </a>
+      <a class="nav-item" onclick="showPanel('part7'); setActive(this)">
+        <span class="num">07</span> Real-World Scenarios
+      </a>
+      <a class="nav-item" onclick="showPanel('part8'); setActive(this)">
+        <span class="num">08</span> Cross-Cutting Concerns
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    Use this guide alongside the full<br>prompt in an AI for deep dives.<br>
+    <span style="color:var(--accent4)">⚠ Verify all pricing before quoting.</span>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+  <div class="topbar">
+    <div class="topbar-tabs">
+      <button class="tab-btn active" onclick="showPanel('overview'); setActive(document.querySelector('.nav-item'))">Overview</button>
+      <button class="tab-btn" onclick="showPanel('pricing'); setActive(document.querySelectorAll('.nav-item')[1])">💰 Calculator</button>
+      <button class="tab-btn" onclick="showPanel('resources'); setActive(document.querySelectorAll('.nav-item')[2])">Resources</button>
+    </div>
+    <div class="topbar-badge">SQL → Senior DE Curriculum · 8 Parts · 6 Scenarios</div>
+  </div>
+
+  <!-- ===== OVERVIEW ===== -->
+  <div id="overview" class="content-panel active">
+    <div class="hero">
+      <div class="hero-eyebrow">Professional Development Guide</div>
+      <h2>Think, Design &amp; Communicate Like a <em>Senior</em> Data Engineer</h2>
+      <p>Built for SQL-first engineers on the Microsoft Azure stack. Walk into any client engagement, propose architectures, anticipate failures, and defend decisions to stakeholders.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="val">8</span><span class="lbl">Core Parts</span></div>
+        <div class="hero-stat"><span class="val">6</span><span class="lbl">Real Scenarios</span></div>
+        <div class="hero-stat"><span class="val">12+</span><span class="lbl">Tutorials</span></div>
+        <div class="hero-stat"><span class="val">40+</span><span class="lbl">Doc Links</span></div>
+      </div>
+    </div>
+
+    <!-- QUICK ACCESS GRID -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">QUICK ACCESS</div>
+        <div>
+          <div class="section-title">Jump Into Any Module</div>
+          <div class="section-desc">Each part is independent. Start where you have the most immediate need.</div>
+        </div>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="showPanel('part1'); setActive(document.querySelectorAll('.nav-item')[3])" style="cursor:pointer">
+          <div class="card-icon">🧠</div>
+          <div class="tags"><span class="tag tag-purple">Foundation</span></div>
+          <div class="card-title">01 · Senior DE Mindset</div>
+          <div class="card-desc">Scoping conversations, translating vague requirements, communicating trade-offs. Includes full hospital network engagement walkthrough.</div>
+        </div>
+        <div class="card" onclick="showPanel('part2'); setActive(document.querySelectorAll('.nav-item')[4])" style="cursor:pointer">
+          <div class="card-icon">⚖️</div>
+          <div class="tags"><span class="tag tag-blue">Decision Making</span></div>
+          <div class="card-title">02 · Stack Trade-offs</div>
+          <div class="card-desc">Batch vs streaming, SQL vs notebooks, Warehouse vs Lakehouse, Delta vs CSV. Includes T-SQL → PySpark translation walkthrough.</div>
+        </div>
+        <div class="card" onclick="showPanel('part3'); setActive(document.querySelectorAll('.nav-item')[5])" style="cursor:pointer">
+          <div class="card-icon">🏗️</div>
+          <div class="tags"><span class="tag tag-green">Architecture</span></div>
+          <div class="card-title">03 · Architecture Patterns</div>
+          <div class="card-desc">Lambda, Kappa, Medallion (deep dive), CDC, upserts, partitioning, late-arriving data.</div>
+        </div>
+        <div class="card" onclick="showPanel('part4'); setActive(document.querySelectorAll('.nav-item')[6])" style="cursor:pointer">
+          <div class="card-icon">📋</div>
+          <div class="tags"><span class="tag tag-yellow">Governance</span></div>
+          <div class="card-title">04 · Data Contracts</div>
+          <div class="card-desc">YAML contract design, schema evolution vs drift, ADF Assert transformation, version management.</div>
+        </div>
+        <div class="card" onclick="showPanel('part5'); setActive(document.querySelectorAll('.nav-item')[7])" style="cursor:pointer">
+          <div class="card-icon">⚙️</div>
+          <div class="tags"><span class="tag tag-blue">Operations</span></div>
+          <div class="card-title">05 · Orchestration</div>
+          <div class="card-desc">Fan-in/fan-out, idempotent pipelines, watermark tables, backfill design, retry logic, SLAs.</div>
+        </div>
+        <div class="card" onclick="showPanel('part6'); setActive(document.querySelectorAll('.nav-item')[8])" style="cursor:pointer">
+          <div class="card-icon">💸</div>
+          <div class="tags"><span class="tag tag-yellow">Cost</span></div>
+          <div class="card-title">06 · Cost Optimization</div>
+          <div class="card-desc">Storage tiers, small file problem, Fabric capacity tiers, ADF pricing, Event Hubs cost model. Live calculator →</div>
+        </div>
+        <div class="card" onclick="showPanel('part7'); setActive(document.querySelectorAll('.nav-item')[9])" style="cursor:pointer">
+          <div class="card-icon">🏥</div>
+          <div class="tags"><span class="tag tag-red">Applied</span></div>
+          <div class="card-title">07 · Real Scenarios</div>
+          <div class="card-desc">EHR pipeline, Retail C360, Near-real-time inventory, Claims anomaly detection, Recommendation features, Funnel analytics.</div>
+        </div>
+        <div class="card" onclick="showPanel('part8'); setActive(document.querySelectorAll('.nav-item')[10])" style="cursor:pointer">
+          <div class="card-icon">🔒</div>
+          <div class="tags"><span class="tag tag-red">Compliance</span></div>
+          <div class="card-title">08 · Cross-Cutting</div>
+          <div class="card-desc">Data quality, GDPR/HIPAA, Purview lineage, disaster recovery, access control with worked RLS example.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO USE -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">METHOD</div>
+        <div>
+          <div class="section-title">How to Use This Guide</div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="glow-card blue">
+            <div class="glow-card-title">📖 Study Approach</div>
+            <ul class="checklist" id="study-checklist">
+              <li><input type="checkbox" class="check-input" onchange="toggleDone(this)"> Read the Concept section for each topic first</li>
+              <li><input type="checkbox" class="check-input" onchange="toggleDone(this)"> Use the doc links to go deeper on unfamiliar services</li>
+              <li><input type="checkbox" class="check-input" onchange="toggleDone(this)"> Set up a free Azure trial or Fabric trial workspace</li>
+              <li><input type="checkbox" class="check-input" onchange="toggleDone(this)"> Complete each tutorial (2–4 hrs each)</li>
+              <li><input type="checkbox" class="check-input" onchange="toggleDone(this)"> Practice the stakeholder Q&amp;A answers out loud</li>
+              <li><input type="checkbox" class="check-input" onchange="toggleDone(this)"> Use the Pricing Calculator before each client conversation</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="glow-card purple">
+            <div class="glow-card-title">💡 Pro Tips from the Field</div>
+            <ul class="checklist">
+              <li><span class="ck-icon">→</span> Start with Part 3 (Medallion) — it's the pattern you'll use on 80% of engagements</li>
+              <li><span class="ck-icon">→</span> Parts 1 &amp; 4 win client trust more than technical depth</li>
+              <li><span class="ck-icon">→</span> Use the hospital scenario in Part 1 as a real scoping rehearsal</li>
+              <li><span class="ck-icon">→</span> Know the cost calculator cold — clients always ask "what will this cost?"</li>
+              <li><span class="ck-icon">→</span> Revisit Part 8 at the end — it reads differently after you've seen failures</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PART 1 ===== -->
+  <div id="part1" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Part 01</div>
+      <h2 style="font-size:36px">How Senior Data<br>Engineers <em>Think</em></h2>
+      <p>Scoping, translating vague requirements, communicating trade-offs, and structuring proposals.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">CONCEPTS</div>
+        <div>
+          <div class="section-title">The Senior DE Mental Model</div>
+          <div class="section-desc">What separates senior from mid-level engineers isn't technical depth alone — it's structured thinking before writing a single line of code.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🔍 Approaching a New Client Project <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>The First Rule:</strong> Never open a laptop in the first meeting. Ask questions first.<br><br>
+          A senior engineer starts by understanding the <em>business pain</em>, not the technical requirements. "Reports are late" is a symptom — the real problem might be missing trust in data, manual handoffs, or no data ownership.<br><br>
+          <strong>Key questions to ask:</strong>
+          <ul>
+            <li>Who makes decisions using this data today, and how?</li>
+            <li>What does "near real-time" mean to you — 5 minutes? 1 hour?</li>
+            <li>What does a bad outcome look like for this project?</li>
+            <li>Who owns the source systems, and how responsive is that team?</li>
+            <li>Has this been tried before? What happened?</li>
+          </ul>
+          <br>
+          <div class="alert alert-tip"><span class="alert-icon">💡</span> The goal of the first conversation is to find the constraint that will define the architecture — usually latency, compliance, or existing tool lock-in.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          📋 Three Common Mid-Level Mistakes <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>1. Building for the stated requirement, not the real one.</strong><br>
+          Client says "we need a dashboard." They actually need stakeholders to trust the numbers. A beautiful Power BI report built on bad data loses client trust faster than no dashboard at all.<br><br>
+          <strong>2. Designing the happy path only.</strong><br>
+          Every pipeline design needs an explicit failure mode analysis. What happens if the source is down? What if a column gets renamed? What if records arrive 3 days late?<br><br>
+          <strong>3. Not writing down decisions.</strong><br>
+          When you pick Lakehouse over Warehouse, write down why. In 6 months, someone will revisit that decision and you want the reasoning on record.
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🏥 Tutorial: Hospital Network Scoping Exercise <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>Client Brief:</strong> Regional hospital (3 hospitals, 12 clinics). Sources: EHR, claims platform, scheduling tool. Reports inconsistent, 2–7 days late. Wants near-real-time bed occupancy, appointment no-shows, claims denials. HIPAA concerns.<br><br>
+          <strong>Scoping Questions → Expected Answers:</strong>
+          <ul>
+            <li><strong>Q: What does "near real-time" mean for bed occupancy?</strong> → A: "Nurses need updates every 10-15 min during shift handoff"</li>
+            <li><strong>Q: Who currently produces the inconsistent reports?</strong> → A: "Each hospital has a separate analyst pulling from their own EHR instance"</li>
+            <li><strong>Q: Are there existing Azure resources or is this greenfield?</strong> → A: "We have an Azure AD tenant and some SQL Servers. No ADF or Fabric yet."</li>
+            <li><strong>Q: What does HIPAA mean to your IT team specifically?</strong> → A: "We need audit trails on every PHI access and encryption at rest"</li>
+          </ul>
+          <br>
+          <strong>First-Draft Architecture:</strong>
+          <div class="arch-diagram">
+<span class="layer">Sources</span>: EHR (SQL Server) · Claims (REST API) · Scheduling (CSV export)<br>
+  <span class="arrow">  ↓ ADF Copy + CDC</span><br>
+<span class="layer">Bronze</span>: ADLS Gen2 raw zone (encrypted, HIPAA boundary)<br>
+  <span class="arrow">  ↓ Fabric Notebook (PySpark)</span><br>
+<span class="layer">Silver</span>: Fabric Lakehouse (masked PHI, Delta tables, audit log)<br>
+  <span class="arrow">  ↓ Fabric Warehouse SQL</span><br>
+<span class="layer">Gold</span>: Fabric Warehouse (bed_occupancy_hourly, no_shows_daily, denials_summary)<br>
+  <span class="arrow">  ↓ DirectLake</span><br>
+<span class="layer">Reports</span>: Power BI (role-filtered by hospital, refreshed every 15 min)<br><br>
+<span class="note">Streaming path for bed occupancy: EHR → Event Hubs → Fabric Eventstream → Gold table</span>
+          </div>
+          <strong>Risk Register (Top 5):</strong>
+          <ul>
+            <li>🔴 EHR vendor may not allow direct SQL access → need API or file export fallback</li>
+            <li>🔴 PHI in all three sources → Bronze zone must be access-controlled before any data lands</li>
+            <li>🟡 "Near real-time" for bed occupancy conflicts with batch EHR exports → streaming path adds cost and complexity</li>
+            <li>🟡 Three separate EHR instances may have schema drift between hospitals</li>
+            <li>🟢 Claims denials are OK at daily batch — reduces streaming scope</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-title" style="font-size:18px;margin-bottom:16px">📚 Key Documentation Links</div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Azure Well-Architected Framework</div>
+          <div class="card-desc">The mental framework Microsoft recommends for all solution design decisions.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/well-architected/" target="_blank"><span class="link-icon">↗</span> Azure Well-Architected Framework</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Data Architecture Guide</div>
+          <div class="card-desc">Microsoft's official guidance on choosing the right data architecture patterns.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/" target="_blank"><span class="link-icon">↗</span> Azure Data Architecture Guide</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">HIPAA on Azure</div>
+          <div class="card-desc">Microsoft's compliance documentation for healthcare workloads.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us" target="_blank"><span class="link-icon">↗</span> HIPAA Compliance on Azure</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/security/fundamentals/healthcare-compliance" target="_blank"><span class="link-icon">↗</span> Healthcare Security Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PART 2 ===== -->
+  <div id="part2" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Part 02</div>
+      <h2 style="font-size:36px">Key <em>Trade-offs</em><br>in the Microsoft Stack</h2>
+      <p>Every architecture decision is a trade-off. Know the conditions under which each choice wins or loses.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">TRADE-OFFS</div>
+        <div><div class="section-title">Decision Map</div></div>
+      </div>
+
+      <table class="tradeoff-table">
+        <thead>
+          <tr><th>Decision</th><th>Option A</th><th>Option B</th><th>Choose A When</th><th>Choose B When</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Managed vs Self-Hosted IR</strong></td>
+            <td>Fabric SaaS / Azure IR</td>
+            <td>ADF Self-Hosted IR</td>
+            <td class="win">Source is cloud or public endpoint</td>
+            <td class="win">Source is on-prem SQL Server / behind firewall</td>
+          </tr>
+          <tr>
+            <td><strong>Batch vs Streaming</strong></td>
+            <td>ADF Scheduled Pipeline</td>
+            <td>Event Hubs + Stream Analytics</td>
+            <td class="win">Latency &gt; 15 min acceptable; simpler ops</td>
+            <td class="win">Need sub-5-min latency; event-driven source</td>
+          </tr>
+          <tr>
+            <td><strong>SQL vs Notebooks</strong></td>
+            <td>Fabric Warehouse + dbt</td>
+            <td>PySpark Fabric Notebooks</td>
+            <td class="win">Structured data, set-based ops, SQL team</td>
+            <td class="win">ML prep, complex text/JSON, unstructured data</td>
+          </tr>
+          <tr>
+            <td><strong>Warehouse vs Lakehouse</strong></td>
+            <td>Fabric Warehouse</td>
+            <td>Fabric Lakehouse + SQL Endpoint</td>
+            <td class="win">Governed, structured, DML needed, BI-first</td>
+            <td class="win">Mixed file types, exploratory, ML + BI both needed</td>
+          </tr>
+          <tr>
+            <td><strong>File Format</strong></td>
+            <td>Delta / Parquet</td>
+            <td>CSV / JSON</td>
+            <td class="win">Long-term storage, query performance, schema enforcement</td>
+            <td class="win">Source hand-off, human-readable debug, one-time ingestion</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sep"></div>
+
+      <div class="section-title" style="font-size:20px;margin-bottom:16px">🔄 SQL → PySpark Bridge</div>
+      <div class="alert alert-tip"><span class="alert-icon">💡</span> The single most important skill-up for an SQL-first Azure engineer is learning to read and write PySpark. You don't need to be a Python developer — you need to understand the DataFrame API.</div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          T-SQL → PySpark: Side-by-Side Translation <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>The Query (T-SQL):</strong>
+          <div class="arch-diagram">
+SELECT category, store_id,
+  CASE
+    WHEN SUM(qty * unit_price) > 50000 THEN 'High'
+    WHEN SUM(qty * unit_price) > 20000 THEN 'Medium'
+    ELSE 'Low'
+  END AS revenue_tier,
+  COUNT(DISTINCT customer_id) AS unique_customers,
+  SUM(qty * unit_price) AS total_revenue
+FROM fact_sales
+WHERE sale_ts >= '2024-01-01'
+GROUP BY category, store_id
+ORDER BY total_revenue DESC
+          </div>
+          <strong>Equivalent PySpark (Fabric Notebook Cell by Cell):</strong>
+          <div class="arch-diagram">
+<span class="layer"># Cell 1 — Load the table from Lakehouse</span>
+df = spark.read.format("delta").load("Tables/fact_sales")
+
+<span class="layer"># Cell 2 — Filter (WHERE clause)</span>
+from pyspark.sql.functions import col, to_timestamp
+df_filtered = df.filter(col("sale_ts") >= "2024-01-01")
+
+<span class="layer"># Cell 3 — Aggregate (GROUP BY + SUM)</span>
+from pyspark.sql.functions import sum as _sum, countDistinct
+df_agg = df_filtered.groupBy("category", "store_id").agg(
+    _sum(col("qty") * col("unit_price")).alias("total_revenue"),
+    countDistinct("customer_id").alias("unique_customers")
+)
+
+<span class="layer"># Cell 4 — Add CASE WHEN column</span>
+from pyspark.sql.functions import when
+df_final = df_agg.withColumn("revenue_tier",
+    when(col("total_revenue") > 50000, "High")
+    .when(col("total_revenue") > 20000, "Medium")
+    .otherwise("Low")
+).orderBy(col("total_revenue").desc())
+
+df_final.show()
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          ⚠️ 4 Mistakes SQL Engineers Make in Notebooks <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <ul>
+            <li><strong>1. Calling .count() or .show() inside loops.</strong> Each call triggers a full Spark job. Cache your DataFrame with <code>df.cache()</code> if you need to inspect it repeatedly.</li>
+            <li><strong>2. Using pandas when the data is large.</strong> <code>df.toPandas()</code> pulls everything to the driver node. Fine for small result sets; dangerous for millions of rows.</li>
+            <li><strong>3. Not understanding lazy evaluation.</strong> PySpark transformations don't run until you call an action (show, write, count). Your code "looks like it worked" even if there's a logic bug.</li>
+            <li><strong>4. Writing row-by-row logic with Python loops.</strong> Think in sets, not loops — same as SQL. Use DataFrame API functions instead of iterating over rows.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-title" style="font-size:18px;margin-bottom:16px">📚 Documentation Links</div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Fabric Lakehouse vs Warehouse</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing" target="_blank"><span class="link-icon">↗</span> Fabric Data Warehousing Docs</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview" target="_blank"><span class="link-icon">↗</span> Fabric Lakehouse Overview</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">PySpark on Fabric</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-engineering/spark-data-transformation" target="_blank"><span class="link-icon">↗</span> Spark Data Transformation in Fabric</a>
+            <a class="doc-link" href="https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/index.html" target="_blank"><span class="link-icon">↗</span> PySpark SQL API Reference</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Delta Lake</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://docs.delta.io/latest/index.html" target="_blank"><span class="link-icon">↗</span> Delta Lake Documentation</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables" target="_blank"><span class="link-icon">↗</span> Delta Tables in Fabric</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">ADF vs Fabric Pipelines</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/introduction" target="_blank"><span class="link-icon">↗</span> ADF Documentation</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview" target="_blank"><span class="link-icon">↗</span> Fabric Data Factory Overview</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PART 3 ===== -->
+  <div id="part3" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Part 03</div>
+      <h2 style="font-size:36px"><em>Architecture</em> Patterns<br>You'll Use Every Day</h2>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">PATTERNS</div>
+        <div><div class="section-title">Pattern Quick Reference</div></div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🥉🥈🥇 Medallion Architecture (Deep Dive — Use This Most) <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>What it is:</strong> Three-layer data organization — Bronze (raw), Silver (clean), Gold (business-ready). Each layer serves a different consumer and has different quality guarantees.<br><br>
+          <div class="arch-diagram">
+<span class="layer">BRONZE</span> — Raw ingestion, append-only, never modify, preserve source fidelity
+  Files: ADLS Gen2 / Fabric Lakehouse (Parquet/Delta)
+  Contract: "Exactly what the source sent us, when it sent it"
+  Schema: flexible, may have nulls, bad types, duplicates
+  <span class="arrow">  ↓ ADF Copy Activity or Fabric Pipeline</span>
+
+<span class="layer">SILVER</span> — Cleaned, typed, deduplicated, enriched
+  Files: Fabric Lakehouse Delta tables
+  Contract: "Data you can trust to be accurate and complete"
+  Schema: enforced, typed, surrogate keys applied
+  <span class="arrow">  ↓ Fabric Notebook or Warehouse SQL</span>
+
+<span class="layer">GOLD</span> — Business aggregates, KPIs, denormalized for BI consumption
+  Files: Fabric Warehouse tables or Lakehouse Delta
+  Contract: "Metrics that match what finance/ops expects to see"
+  Consumers: Power BI, downstream apps, data scientists
+          </div>
+          <strong>Why it works:</strong> Isolates failures. If Silver logic has a bug, you can re-run from Bronze without re-ingesting. Stakeholders can trust Gold without understanding the plumbing.<br><br>
+          <strong>When it breaks:</strong>
+          <ul>
+            <li>When teams skip Silver and go Bronze → Gold directly (common mistake)</li>
+            <li>When Bronze is treated as a "staging area" and gets truncated (you've lost the audit trail)</li>
+            <li>When Gold has too many tables and nobody knows which one is the "real" number</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          λ Lambda vs κ Kappa — When Each Makes Sense <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>Lambda Architecture:</strong> Two parallel paths — batch (for accuracy) + streaming (for speed). Results are merged for the consumer.<br>
+          Use when: You need both historical backfill and real-time, AND they have different freshness guarantees (e.g., inventory estimates in real-time, reconciled actuals nightly).<br>
+          Cost: High complexity. Two pipelines to maintain.<br><br>
+          <strong>Kappa Architecture:</strong> Streaming only. Historical data is reprocessed by replaying the event stream.<br>
+          Use when: Your source is already an event stream (Event Hubs, Kafka), and replayability is built in.<br>
+          Azure fit: Event Hubs (7-day retention) → Fabric Eventstream → Gold table.<br>
+          <div class="alert alert-danger"><span class="alert-icon">⚠️</span> Most mid-size healthcare/retail clients don't actually need Lambda. Start with Medallion batch. Add streaming only for specific metrics with a real latency SLA.</div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🔄 Change Data Capture (CDC) <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>What it is:</strong> Capturing row-level changes (INSERT/UPDATE/DELETE) from a source database without doing a full extract each run.<br><br>
+          <strong>SQL Server CDC Setup:</strong>
+          <div class="arch-diagram">
+<span class="layer">-- Enable CDC on database</span>
+EXEC sys.sp_cdc_enable_db;
+
+<span class="layer">-- Enable on specific table</span>
+EXEC sys.sp_cdc_enable_table
+  @source_schema = N'dbo',
+  @source_name   = N'appointments',
+  @role_name     = NULL;
+
+<span class="layer">-- ADF reads from change tables:</span>
+cdc.dbo_appointments_CT
+<span class="note">-- __$operation: 1=delete, 2=insert, 3=before-update, 4=after-update</span>
+          </div>
+          <div class="alert alert-preview"><span class="alert-icon">⚠️</span> PREVIEW — ADF native CDC resource is in public preview. Verify availability and known limitations in your tenant before using on a client engagement.</div>
+          <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/concepts-change-data-capture" target="_blank" style="display:inline-flex;margin-top:8px"><span class="link-icon">↗</span> ADF CDC Documentation</a>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🔀 Upsert Patterns — MERGE in T-SQL and Delta <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>T-SQL MERGE (Fabric Warehouse):</strong>
+          <div class="arch-diagram">
+MERGE INTO silver.appointments AS target
+USING (SELECT * FROM bronze.appointments_staging) AS source
+  ON target.appointment_id = source.appointment_id
+WHEN MATCHED AND source.updated_ts > target.updated_ts THEN
+  UPDATE SET
+    target.status       = source.status,
+    target.updated_ts   = source.updated_ts
+WHEN NOT MATCHED BY TARGET THEN
+  INSERT (appointment_id, patient_id, dept_code, appt_ts, status, updated_ts)
+  VALUES (source.appointment_id, source.patient_id, source.dept_code,
+          source.appt_ts, source.status, source.updated_ts);
+          </div>
+          <strong>Delta Lake MERGE (Fabric Notebook):</strong>
+          <div class="arch-diagram">
+from delta.tables import DeltaTable
+
+target = DeltaTable.forPath(spark, "Tables/silver_appointments")
+
+target.alias("t").merge(
+    source_df.alias("s"),
+    "t.appointment_id = s.appointment_id"
+).whenMatchedUpdate(
+    condition="s.updated_ts > t.updated_ts",
+    set={"status": "s.status", "updated_ts": "s.updated_ts"}
+).whenNotMatchedInsertAll().execute()
+          </div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Medallion Architecture</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion" target="_blank"><span class="link-icon">↗</span> Medallion Architecture Guide</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture" target="_blank"><span class="link-icon">↗</span> Medallion in Fabric OneLake</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Event-Driven & Streaming</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about" target="_blank"><span class="link-icon">↗</span> Azure Event Hubs Overview</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview" target="_blank"><span class="link-icon">↗</span> Fabric Eventstreams</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Partitioning & Performance</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-best-practices" target="_blank"><span class="link-icon">↗</span> ADLS Gen2 Best Practices</a>
+            <a class="doc-link" href="https://docs.delta.io/latest/optimizations-oss.html" target="_blank"><span class="link-icon">↗</span> Delta Lake OPTIMIZE & ZORDER</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PART 4 ===== -->
+  <div id="part4" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Part 04</div>
+      <h2 style="font-size:36px"><em>Data Contracts</em>:<br>The Missing Piece</h2>
+      <p>Projects without data contracts fail in slow motion — you just don't know it until month 6.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">CONCEPTS</div>
+        <div><div class="section-title">What a Data Contract Is</div></div>
+      </div>
+
+      <div class="glow-card blue">
+        <div class="glow-card-title">Definition</div>
+        A data contract is a formal agreement between a data producer (source system team) and a data consumer (your pipeline) that specifies: the schema, the field types, which fields are required, acceptable value ranges, delivery frequency, and who to contact when it breaks.
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          📄 Example: Retail Orders Data Contract (YAML) <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <div class="arch-diagram">
+contract:
+  name: retail_orders_feed
+  version: 2.1.0
+  owner: ecommerce-platform-team@company.com
+  consumer: data-engineering@company.com
+  sla:
+    delivery_frequency: hourly
+    max_latency_minutes: 30
+    contact_on_breach: pagerduty-de-team
+
+schema:
+  - field: order_id
+    type: string
+    required: true
+    pattern: "^ORD-[0-9]{8}$"
+  - field: customer_id
+    type: string
+    required: true
+  - field: order_ts
+    type: timestamp
+    required: true
+    format: ISO8601
+  - field: total_amount
+    type: decimal(10,2)
+    required: true
+    min: 0.01
+    max: 99999.99
+  - field: store_id
+    type: string
+    required: true
+  - field: channel
+    type: string
+    required: true
+    allowed_values: [web, mobile, in_store, kiosk]
+  - field: promo_code
+    type: string
+    required: false
+    nullable: true
+
+quality_rules:
+  - no_duplicate_order_ids
+  - row_count_min_per_hour: 50
+  - null_rate_max:
+      order_ts: 0.0
+      total_amount: 0.0
+      channel: 0.01
+
+breaking_change_policy:
+  notice_required_days: 14
+  communication_channel: data-contracts-slack-channel
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🔄 Schema Evolution vs Schema Drift — The Difference <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>Schema Evolution</strong> = planned changes made under the contract. A new optional field is added, both sides know, pipeline handles it gracefully.<br><br>
+          <strong>Schema Drift</strong> = unplanned changes that arrive without notice. A column is renamed, a type changes from <code>int</code> to <code>varchar</code>, a required field disappears. This is what breaks pipelines at 2am.<br><br>
+          <strong>In ADF Mapping Data Flows:</strong> The "Allow schema drift" toggle lets your data flow accept columns it wasn't explicitly mapped for. Turn this ON during initial development and when source teams have poor change management. Turn it OFF in production Gold-layer flows where downstream consumers depend on a fixed schema.
+          <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-flow-schema-drift" target="_blank" style="display:inline-flex;margin-top:10px"><span class="link-icon">↗</span> ADF Schema Drift Documentation</a>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Data Contracts Resources</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://datacontract.com/" target="_blank"><span class="link-icon">↗</span> DataContract.com (Open Standard)</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/data-flow-assert" target="_blank"><span class="link-icon">↗</span> ADF Assert Transformation</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-flow-schema-drift" target="_blank"><span class="link-icon">↗</span> ADF Schema Drift</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Versioning & Governance</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/purview/concept-best-practices-data-catalog" target="_blank"><span class="link-icon">↗</span> Microsoft Purview Best Practices</a>
+            <a class="doc-link" href="https://docs.delta.io/latest/versioning.html" target="_blank"><span class="link-icon">↗</span> Delta Table Schema Evolution</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PART 5 ===== -->
+  <div id="part5" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Part 05</div>
+      <h2 style="font-size:36px"><em>Orchestration</em><br>That Doesn't Break</h2>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">PATTERNS</div>
+        <div><div class="section-title">Orchestration Pattern Reference</div></div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🕓 Idempotent Pipeline Design (Watermark Pattern) <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>The Problem:</strong> A pipeline fails mid-run. When it re-runs, does it duplicate data? An idempotent pipeline produces the same result whether it runs once or ten times.<br><br>
+          <strong>Watermark Table DDL:</strong>
+          <div class="arch-diagram">
+CREATE TABLE dbo.pipeline_watermark (
+  pipeline_name    NVARCHAR(100)  NOT NULL,
+  source_table     NVARCHAR(200)  NOT NULL,
+  last_loaded_ts   DATETIME2      NOT NULL DEFAULT '1900-01-01',
+  last_run_id      UNIQUEIDENTIFIER,
+  last_run_status  NVARCHAR(20),  -- 'success', 'running', 'failed'
+  updated_at       DATETIME2      NOT NULL DEFAULT SYSDATETIME(),
+  CONSTRAINT PK_watermark PRIMARY KEY (pipeline_name, source_table)
+);
+
+<span class="layer">-- Read watermark at pipeline start:</span>
+SELECT last_loaded_ts FROM dbo.pipeline_watermark
+WHERE pipeline_name = 'appointments_ingest'
+  AND source_table  = 'dbo.appointments';
+
+<span class="layer">-- Update watermark ONLY after successful load:</span>
+UPDATE dbo.pipeline_watermark
+SET last_loaded_ts  = @batch_end_ts,
+    last_run_id     = @run_id,
+    last_run_status = 'success',
+    updated_at      = SYSDATETIME()
+WHERE pipeline_name = 'appointments_ingest'
+  AND source_table  = 'dbo.appointments';
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          ⚡ Fan-Out Parallelism in ADF <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>Pattern:</strong> Ingest + Validate run in parallel → both must succeed → then Transform runs.<br><br>
+          <strong>ADF Implementation:</strong>
+          <ul>
+            <li>Add <strong>Ingest</strong> activity and <strong>Validate</strong> activity with no dependency between them (they start simultaneously)</li>
+            <li>Add <strong>Transform</strong> activity with "On Success" dependency from BOTH Ingest and Validate</li>
+            <li>ADF evaluates the dependency graph — Transform waits for both to succeed</li>
+          </ul>
+          <div class="alert alert-preview"><span class="alert-icon">⚠️</span> Tumbling Window Triggers are available in ADF but NOT in Fabric Pipelines. For time-window-based parallelism with Fabric, use ADF to trigger Fabric pipelines, or use Fabric Notebook scheduling.</div>
+          <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/tumbling-window-trigger-dependency" target="_blank" style="display:inline-flex;margin-top:8px"><span class="link-icon">↗</span> Tumbling Window Trigger Dependencies</a>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          📅 Backfill Design <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          A backfill runs historical date ranges without duplicating data. The key is that your upsert logic (MERGE) handles re-inserting the same records gracefully.<br><br>
+          <strong>Backfill pipeline parameter:</strong> Add <code>@pipeline().parameters.backfill_start_date</code> and <code>@pipeline().parameters.backfill_end_date</code> as optional parameters. When set, they override the watermark read.<br><br>
+          <strong>Safety rule:</strong> Never run a backfill in parallel with the production pipeline on the same target table. Use a pipeline mutex via the watermark table's <code>last_run_status = 'running'</code> check.
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">ADF Orchestration</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/concepts-pipeline-execution-triggers" target="_blank"><span class="link-icon">↗</span> Pipeline Triggers in ADF</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/control-flow-execute-pipeline-activity" target="_blank"><span class="link-icon">↗</span> Execute Pipeline Activity</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Monitoring & SLAs</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/monitor-visually" target="_blank"><span class="link-icon">↗</span> ADF Monitoring</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule" target="_blank"><span class="link-icon">↗</span> Azure Monitor Alert Rules</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Fabric Pipelines</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs" target="_blank"><span class="link-icon">↗</span> Fabric Pipeline Runs & Monitoring</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PART 6 ===== -->
+  <div id="part6" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Part 06</div>
+      <h2 style="font-size:36px"><em>Cost</em> Optimization<br>That Clients Notice</h2>
+      <p>The #1 thing that kills Azure projects isn't technical failure — it's a bill the client didn't expect. Use the <a onclick="showPanel('pricing');setActive(document.querySelectorAll('.nav-item')[1])" style="color:var(--accent);cursor:pointer">Pricing Calculator →</a></p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">CONCEPTS</div>
+        <div><div class="section-title">Cost Reference Tables</div></div>
+      </div>
+
+      <div class="alert alert-preview"><span class="alert-icon">💰</span> All figures below are approximate estimates for planning purposes only. Always verify on the Azure Pricing Calculator before quoting a client.</div>
+
+      <table class="tradeoff-table">
+        <thead><tr><th>ADLS Gen2 Storage Tier</th><th>~Cost/TB/Month</th><th>Use For</th><th>Move To Archive When</th></tr></thead>
+        <tbody>
+          <tr><td>Hot</td><td class="win">~$18–21</td><td>Frequently accessed data, Bronze active files</td><td>Data not accessed in 30+ days</td></tr>
+          <tr><td>Cool</td><td>~$8–10</td><td>Silver layer (monthly accessed)</td><td>Data not accessed in 90+ days</td></tr>
+          <tr><td>Archive</td><td class="win">~$1–2</td><td>Raw historical backups, compliance retention</td><td>N/A — read rehydration costs $$$</td></tr>
+        </tbody>
+      </table>
+
+      <table class="tradeoff-table" style="margin-top:16px">
+        <thead><tr><th>Fabric Capacity</th><th>~Monthly Cost (USD)</th><th>Realistic Workload</th></tr></thead>
+        <tbody>
+          <tr><td>F2</td><td>~$263</td><td>Dev/test, single pipeline, small datasets</td></tr>
+          <tr><td>F4</td><td>~$526</td><td>Small client, 3–5 pipelines, &lt;100GB active</td></tr>
+          <tr><td>F8</td><td>~$1,052</td><td>Mid-size client, 10+ pipelines, Power BI + Lakehouse</td></tr>
+          <tr><td>F16</td><td>~$2,104</td><td>Large client, concurrent Spark + Warehouse + BI</td></tr>
+        </tbody>
+      </table>
+
+      <div class="accordion" style="margin-top:20px">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          📁 The Small File Problem (The Silent Cost Killer) <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>What it is:</strong> When pipelines create thousands of tiny files (e.g., one Parquet file per pipeline run on a partitioned table), Spark query performance degrades dramatically. Each file = one task = scheduling overhead.<br><br>
+          <strong>Fix in Fabric Notebook:</strong>
+          <div class="arch-diagram">
+<span class="layer"># OPTIMIZE compacts small files into larger ones</span>
+spark.sql("OPTIMIZE silver.appointments")
+
+<span class="layer"># VACUUM removes old file versions beyond retention window</span>
+spark.sql("VACUUM silver.appointments RETAIN 168 HOURS")
+
+<span class="layer"># Check table health after:</span>
+spark.sql("DESCRIBE HISTORY silver.appointments").show(5)
+          </div>
+          <strong>Rule of thumb:</strong> Target 128MB–1GB Parquet files. Schedule OPTIMIZE weekly or after large loads.
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          💥 Top 5 Surprise Costs for First-Time Azure Clients <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <ul>
+            <li><strong>1. Data egress fees.</strong> Moving data out of Azure (to another region, to on-prem) is charged per GB. Architects who design cross-region solutions without accounting for this get nasty surprises.</li>
+            <li><strong>2. Integration Runtime hours.</strong> ADF Self-Hosted IRs running 24/7 cost roughly $0.10/hr per core. A 4-core SHIR left running costs ~$300/month before running a single pipeline.</li>
+            <li><strong>3. Fabric Spark session startup.</strong> Fabric charges from the moment a Spark session starts — not when your code runs. Notebooks left open with live sessions burn capacity continuously.</li>
+            <li><strong>4. Power BI Premium per-user vs capacity.</strong> PPU at $20/user/month sounds cheap — until you have 200 report consumers. Capacity starts making sense around 50–100 active users.</li>
+            <li><strong>5. Archive rehydration.</strong> Moving data from Archive tier to Hot for reading costs $0.022/GB and takes hours. Don't archive data you might need to query in less than 90 days.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Pricing Calculators</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://azure.microsoft.com/en-us/pricing/calculator/" target="_blank"><span class="link-icon">↗</span> Azure Pricing Calculator</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/enterprise/licenses" target="_blank"><span class="link-icon">↗</span> Microsoft Fabric Capacity SKUs</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Cost Optimization Guidance</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/overview" target="_blank"><span class="link-icon">↗</span> WAF Cost Optimization Pillar</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview" target="_blank"><span class="link-icon">↗</span> ADLS Lifecycle Management</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PART 7 ===== -->
+  <div id="part7" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Part 07</div>
+      <h2 style="font-size:36px"><em>Real-World</em><br>Project Scenarios</h2>
+      <p>Six full-stack scenarios with sample data, architecture, and stakeholder framing.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">SCENARIOS</div>
+        <div><div class="section-title">Applied Scenario Reference</div></div>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🏥</div>
+          <div class="tags"><span class="tag tag-red">Healthcare</span><span class="tag tag-purple">HIPAA</span></div>
+          <div class="card-title">Scenario 1 · EHR Data Pipeline</div>
+          <div class="card-desc">SQL Server EHR → Fabric Lakehouse with PII masking, audit log design, PHI access control (RLS + Fabric workspace roles). Full DDL for audit log and dynamic data masking.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking" target="_blank"><span class="link-icon">↗</span> SQL Dynamic Data Masking</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/security/workspace-roles" target="_blank"><span class="link-icon">↗</span> Fabric Workspace Roles</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛒</div>
+          <div class="tags"><span class="tag tag-blue">Retail</span><span class="tag tag-green">Identity Resolution</span></div>
+          <div class="card-title">Scenario 2 · Retail Customer 360</div>
+          <div class="card-desc">POS + loyalty + web registrations with overlapping customer IDs. Deterministic matching (exact email + phone fuzzy match) in SQL to create a unified customer key in Gold layer.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse" target="_blank"><span class="link-icon">↗</span> Fabric Warehouse SQL Queries</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <div class="tags"><span class="tag tag-blue">Retail</span><span class="tag tag-yellow">Streaming</span></div>
+          <div class="card-title">Scenario 3 · Near-Real-Time Inventory</div>
+          <div class="card-desc">Inventory events → Event Hubs → Fabric Eventstream → Fabric table → Power BI DirectLake. Latency expectations at each hop. Python event simulator included.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview" target="_blank"><span class="link-icon">↗</span> Fabric Eventstreams</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/power-bi/enterprise/directlake-overview" target="_blank"><span class="link-icon">↗</span> Power BI DirectLake</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🚨</div>
+          <div class="tags"><span class="tag tag-red">Healthcare</span><span class="tag tag-purple">Analytics</span></div>
+          <div class="card-title">Scenario 4 · Claims Anomaly Detection</div>
+          <div class="card-desc">SQL statistical threshold query + Z-score calculation in Fabric Notebook. Flagged claims table with anomaly reason codes. Both SQL and Python implementations.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-engineering/notebook-best-practices" target="_blank"><span class="link-icon">↗</span> Fabric Notebook Best Practices</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <div class="tags"><span class="tag tag-blue">Retail</span><span class="tag tag-green">ML</span></div>
+          <div class="card-title">Scenario 5 · Recommendation Feature Pipeline</div>
+          <div class="card-desc">Gold feature table: total spend, top category, days since last purchase, AOV, purchase frequency. Full SQL with feature engineering rationale for data science hand-off.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-science/feature-store-overview" target="_blank"><span class="link-icon">↗</span> Fabric Feature Store</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <div class="tags"><span class="tag tag-blue">Retail</span><span class="tag tag-yellow">Late Data</span></div>
+          <div class="card-title">Scenario 6 · Conversion Funnel Analytics</div>
+          <div class="card-desc">Clickstream events with late-arriving rows + column rename between batches. Full funnel metrics: views → cart → checkout → purchase. Schema drift handling + late data logic.</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions" target="_blank"><span class="link-icon">↗</span> Stream Analytics Window Functions</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="alert alert-tip">
+        <span class="alert-icon">💡</span>
+        <div><strong>How to study these scenarios:</strong> For each one, try to write out the architecture diagram and the top 3 risks BEFORE clicking into the deep dive. Then compare your answer to the senior engineer's version. This is where real learning happens.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PART 8 ===== -->
+  <div id="part8" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Part 08</div>
+      <h2 style="font-size:36px"><em>Cross-Cutting</em><br>Concerns</h2>
+      <p>Design these in from day one. Bolting them on at the end is 5x more expensive.</p>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">CONCERNS</div>
+        <div><div class="section-title">Non-Negotiables for Production Engagements</div></div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          ✅ Data Quality Framework <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>Reusable Data Quality Log Table:</strong>
+          <div class="arch-diagram">
+CREATE TABLE dbo.data_quality_log (
+  log_id          BIGINT IDENTITY PRIMARY KEY,
+  run_id          UNIQUEIDENTIFIER NOT NULL,
+  pipeline_name   NVARCHAR(100) NOT NULL,
+  source_table    NVARCHAR(200) NOT NULL,
+  check_name      NVARCHAR(100) NOT NULL,
+  check_type      NVARCHAR(50)  NOT NULL, -- 'null_check','dup_check','row_count','ref_integrity'
+  rows_checked    BIGINT,
+  rows_failed     BIGINT,
+  threshold_pct   DECIMAL(5,2),
+  actual_pct      DECIMAL(5,2),
+  passed          BIT NOT NULL,
+  failure_detail  NVARCHAR(MAX),
+  checked_at      DATETIME2 NOT NULL DEFAULT SYSDATETIME()
+);
+          </div>
+          <strong>Core Checks to Implement:</strong>
+          <ul>
+            <li><code>NULL check</code>: Flag if null % on required field &gt; threshold</li>
+            <li><code>Duplicate PK check</code>: COUNT(*) vs COUNT(DISTINCT pk) comparison</li>
+            <li><code>Row count reconciliation</code>: Source row count vs loaded row count</li>
+            <li><code>Referential integrity</code>: FK values exist in dimension tables</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🔐 HIPAA/GDPR Compliance Design <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>PHI/PII Field Registry Template:</strong>
+          <table class="tradeoff-table">
+            <thead><tr><th>Field</th><th>Table</th><th>Classification</th><th>Masking Strategy</th><th>Retention</th></tr></thead>
+            <tbody>
+              <tr><td>patient_name</td><td>silver.patients</td><td>PHI</td><td>Dynamic Data Masking</td><td>7 years</td></tr>
+              <tr><td>dob</td><td>silver.patients</td><td>PHI</td><td>Year only in Gold</td><td>7 years</td></tr>
+              <tr><td>ssn</td><td>silver.patients</td><td>PHI/PII</td><td>Column-level encryption</td><td>7 years</td></tr>
+              <tr><td>email</td><td>silver.customers</td><td>PII (GDPR)</td><td>Hash in Gold</td><td>Until erasure request</td></tr>
+            </tbody>
+          </table>
+          <br>
+          <strong>Right-to-Erasure Workflow:</strong> Maintain a <code>pii_erasure_requests</code> table. A daily pipeline checks for pending requests and runs a masked UPDATE or DELETE cascade across Silver and Gold layers. Bronze is retained per legal hold or purged via ADLS blob deletion with immutability policy check.
+          <div class="card-links" style="margin-top:10px">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-gdpr" target="_blank"><span class="link-icon">↗</span> GDPR on Azure</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine" target="_blank"><span class="link-icon">↗</span> SQL Always Encrypted</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          🔍 Row-Level Security — Worked Healthcare Example <span class="chevron">▼</span>
+        </div>
+        <div class="acc-body">
+          <strong>Scenario:</strong> Nurses should only see patients in their ward. Achieved via RLS in Fabric Warehouse.<br><br>
+          <div class="arch-diagram">
+<span class="layer">-- 1. Create security predicate function</span>
+CREATE FUNCTION dbo.fn_rls_ward_filter(@ward_code NVARCHAR(20))
+RETURNS TABLE
+WITH SCHEMABINDING
+AS RETURN
+  SELECT 1 AS result
+  WHERE @ward_code IN (
+    SELECT ward_code FROM dbo.nurse_ward_assignments
+    WHERE nurse_login = USER_NAME()
+  );
+
+<span class="layer">-- 2. Create security policy on the patients table</span>
+CREATE SECURITY POLICY ward_filter_policy
+ADD FILTER PREDICATE dbo.fn_rls_ward_filter(ward_code)
+ON silver.patients
+WITH (STATE = ON);
+
+<span class="layer">-- 3. Nurse logs in and queries — automatically filtered</span>
+SELECT * FROM silver.patients; -- Returns only their ward's patients
+          </div>
+          <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security" target="_blank" style="display:inline-flex;margin-top:8px"><span class="link-icon">↗</span> Row-Level Security in Fabric Warehouse</a>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Purview & Lineage</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/purview/concept-data-lineage" target="_blank"><span class="link-icon">↗</span> Microsoft Purview Data Lineage</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-lineage" target="_blank"><span class="link-icon">↗</span> ADF Lineage in Purview</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Disaster Recovery</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/data-factory/concepts-bcdr" target="_blank"><span class="link-icon">↗</span> ADF BCDR</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/azure/storage/common/geo-redundant-design" target="_blank"><span class="link-icon">↗</span> ADLS Geo-Redundancy</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Security & Access</div>
+          <div class="card-links">
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/security/permission-model" target="_blank"><span class="link-icon">↗</span> Fabric Permission Model</a>
+            <a class="doc-link" href="https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-security" target="_blank"><span class="link-icon">↗</span> OneLake Security</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRICING CALCULATOR ===== -->
+  <div id="pricing" class="content-panel">
+    <div id="pricing-panel">
+      <div class="calc-title">Azure Data Platform Cost Estimator</div>
+      <div class="calc-subtitle">Back-of-napkin scoping tool. Adjust inputs, see rough monthly estimates instantly. <strong style="color:var(--accent4)">Verify all figures on the Azure Pricing Calculator before quoting a client.</strong></div>
+
+      <div class="calc-grid">
+
+        <!-- FABRIC -->
+        <div class="calc-section">
+          <div class="calc-section-title">☁️ Microsoft Fabric</div>
+          <div class="input-row">
+            <label>Fabric Capacity SKU<span>Monthly flat rate</span></label>
+            <select id="fabric-sku" onchange="calc()">
+              <option value="0">None (Trial / Pay-as-you-go)</option>
+              <option value="263">F2 — ~$263/mo</option>
+              <option value="526">F4 — ~$526/mo</option>
+              <option value="1052" selected>F8 — ~$1,052/mo</option>
+              <option value="2104">F16 — ~$2,104/mo</option>
+              <option value="4208">F32 — ~$4,208/mo</option>
+              <option value="8416">F64 — ~$8,416/mo</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <label>Power BI Premium Per User<span>If not using Fabric capacity</span></label>
+            <input type="number" id="pbi-users" value="0" min="0" onchange="calc()">
+          </div>
+        </div>
+
+        <!-- ADLS -->
+        <div class="calc-section">
+          <div class="calc-section-title">🗄️ ADLS Gen2 Storage</div>
+          <div class="input-row">
+            <label>Hot tier data (TB)<span>~$20/TB/mo</span></label>
+            <input type="number" id="adls-hot" value="2" min="0" step="0.5" onchange="calc()">
+          </div>
+          <div class="input-row">
+            <label>Cool tier data (TB)<span>~$9/TB/mo</span></label>
+            <input type="number" id="adls-cool" value="5" min="0" step="0.5" onchange="calc()">
+          </div>
+          <div class="input-row">
+            <label>Archive tier data (TB)<span>~$2/TB/mo</span></label>
+            <input type="number" id="adls-archive" value="20" min="0" step="1" onchange="calc()">
+          </div>
+          <div class="input-row">
+            <label>Data egress (GB/mo)<span>~$0.08/GB leaving Azure</span></label>
+            <input type="number" id="adls-egress" value="50" min="0" onchange="calc()">
+          </div>
+        </div>
+
+        <!-- ADF -->
+        <div class="calc-section">
+          <div class="calc-section-title">⚙️ Azure Data Factory</div>
+          <div class="input-row">
+            <label>Pipeline activity runs (1000s/mo)<span>~$1 per 1,000 runs</span></label>
+            <input type="number" id="adf-runs" value="5" min="0" onchange="calc()">
+          </div>
+          <div class="input-row">
+            <label>Azure IR Data Flow (DIU-hours)<span>~$0.25/DIU-hour</span></label>
+            <input type="number" id="adf-diu" value="100" min="0" onchange="calc()">
+          </div>
+          <div class="input-row">
+            <label>Self-Hosted IR cores (24/7)<span>~$0.10/core-hour</span></label>
+            <input type="number" id="adf-shir" value="0" min="0" max="32" onchange="calc()">
+          </div>
+        </div>
+
+        <!-- EVENT HUBS -->
+        <div class="calc-section">
+          <div class="calc-section-title">📡 Event Hubs</div>
+          <div class="input-row">
+            <label>Throughput Units<span>~$22/TU/month, ~1MB/s or 1000 events/s per TU</span></label>
+            <input type="number" id="eh-tu" value="0" min="0" max="40" onchange="calc()">
+          </div>
+          <div class="input-row">
+            <label>Capture storage (GB/mo)<span>~$0.028/GB captured</span></label>
+            <input type="number" id="eh-capture" value="0" min="0" onchange="calc()">
+          </div>
+        </div>
+
+        <!-- SQL / SYNAPSE -->
+        <div class="calc-section">
+          <div class="calc-section-title">🗃️ Azure SQL / Synapse</div>
+          <div class="input-row">
+            <label>Azure SQL Server DTUs (avg)<span>GP_S 2vCore ~$60/mo</span></label>
+            <select id="sql-tier" onchange="calc()">
+              <option value="0">None</option>
+              <option value="60" selected>General Purpose Serverless (2 vCore)</option>
+              <option value="120">General Purpose Serverless (4 vCore)</option>
+              <option value="372">General Purpose Provisioned (4 vCore)</option>
+              <option value="745">Business Critical (4 vCore)</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <label>Synapse Serverless SQL (TB scanned/mo)<span>~$5/TB scanned</span></label>
+            <input type="number" id="syn-scan" value="0" min="0" step="0.5" onchange="calc()">
+          </div>
+        </div>
+
+        <!-- NETWORKING & MISC -->
+        <div class="calc-section">
+          <div class="calc-section-title">🌐 Networking & Misc</div>
+          <div class="input-row">
+            <label>Azure Monitor Log Analytics (GB/mo)<span>~$2.30/GB ingested</span></label>
+            <input type="number" id="monitor-gb" value="5" min="0" onchange="calc()">
+          </div>
+          <div class="input-row">
+            <label>Key Vault operations (10K/mo)<span>~$0.03 per 10K ops</span></label>
+            <input type="number" id="kv-ops" value="1" min="0" onchange="calc()">
+          </div>
+          <div class="input-row">
+            <label>Contingency buffer (%)<span>Recommend 20% for unknowns</span></label>
+            <input type="number" id="buffer-pct" value="20" min="0" max="100" onchange="calc()">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RESULTS -->
+      <div class="result-box" style="max-width:1100px;margin-top:32px">
+        <div class="result-title">📊 Monthly Cost Estimate</div>
+        <div class="result-rows" id="calc-results"></div>
+        <div class="result-total">
+          <div class="t-label">Estimated Monthly Total</div>
+          <div class="t-val" id="calc-total">$0</div>
+        </div>
+        <div class="verify-note">⚠️ 💰 VERIFY PRICING — These are rough estimates for scoping conversations only. Always check the Azure Pricing Calculator before presenting to a client.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ALL RESOURCES ===== -->
+  <div id="resources" class="content-panel">
+    <div class="hero" style="padding:40px">
+      <div class="hero-eyebrow">Resource Hub</div>
+      <h2 style="font-size:36px">All <em>Documentation</em><br>&amp; Learning Links</h2>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">MICROSOFT DOCS</div>
+        <div><div class="section-title">Official Documentation</div></div>
+      </div>
+      <div class="resources-list">
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/fabric/" target="_blank">
+          <span class="r-icon">🟣</span>
+          <div class="r-content"><div class="r-title">Microsoft Fabric Documentation Hub</div><div class="r-url">learn.microsoft.com/en-us/fabric/</div></div>
+          <span class="r-badge tag tag-purple">Core</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/azure/data-factory/" target="_blank">
+          <span class="r-icon">🔵</span>
+          <div class="r-content"><div class="r-title">Azure Data Factory Documentation</div><div class="r-url">learn.microsoft.com/en-us/azure/data-factory/</div></div>
+          <span class="r-badge tag tag-blue">ADF</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction" target="_blank">
+          <span class="r-icon">🗄️</span>
+          <div class="r-content"><div class="r-title">ADLS Gen2 Documentation</div><div class="r-url">learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction</div></div>
+          <span class="r-badge tag tag-blue">Storage</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing" target="_blank">
+          <span class="r-icon">🏪</span>
+          <div class="r-content"><div class="r-title">Fabric Warehouse Documentation</div><div class="r-url">learn.microsoft.com/en-us/fabric/data-warehouse/</div></div>
+          <span class="r-badge tag tag-purple">Fabric</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview" target="_blank">
+          <span class="r-icon">🏞️</span>
+          <div class="r-content"><div class="r-title">Fabric Lakehouse Documentation</div><div class="r-url">learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview</div></div>
+          <span class="r-badge tag tag-purple">Fabric</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about" target="_blank">
+          <span class="r-icon">📡</span>
+          <div class="r-content"><div class="r-title">Azure Event Hubs Documentation</div><div class="r-url">learn.microsoft.com/en-us/azure/event-hubs/</div></div>
+          <span class="r-badge tag tag-yellow">Streaming</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/azure/synapse-analytics/" target="_blank">
+          <span class="r-icon">⚡</span>
+          <div class="r-content"><div class="r-title">Azure Synapse Analytics Documentation</div><div class="r-url">learn.microsoft.com/en-us/azure/synapse-analytics/</div></div>
+          <span class="r-badge tag tag-blue">Synapse</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/azure/stream-analytics/" target="_blank">
+          <span class="r-icon">🌊</span>
+          <div class="r-content"><div class="r-title">Azure Stream Analytics Documentation</div><div class="r-url">learn.microsoft.com/en-us/azure/stream-analytics/</div></div>
+          <span class="r-badge tag tag-yellow">Streaming</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/purview/" target="_blank">
+          <span class="r-icon">🔍</span>
+          <div class="r-content"><div class="r-title">Microsoft Purview Documentation</div><div class="r-url">learn.microsoft.com/en-us/purview/</div></div>
+          <span class="r-badge tag tag-green">Governance</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/fabric/security/" target="_blank">
+          <span class="r-icon">🔒</span>
+          <div class="r-content"><div class="r-title">Fabric Security Documentation</div><div class="r-url">learn.microsoft.com/en-us/fabric/security/</div></div>
+          <span class="r-badge tag tag-red">Security</span>
+        </a>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-header">
+        <div class="section-num">COMMUNITY & LEARNING</div>
+        <div><div class="section-title">External Resources</div></div>
+      </div>
+      <div class="resources-list">
+        <a class="resource-item" href="https://docs.delta.io/latest/index.html" target="_blank">
+          <span class="r-icon">Δ</span>
+          <div class="r-content"><div class="r-title">Delta Lake Official Documentation</div><div class="r-url">docs.delta.io</div></div>
+          <span class="r-badge tag tag-blue">Delta</span>
+        </a>
+        <a class="resource-item" href="https://datacontract.com/" target="_blank">
+          <span class="r-icon">📋</span>
+          <div class="r-content"><div class="r-title">DataContract.com — Open Standard for Data Contracts</div><div class="r-url">datacontract.com</div></div>
+          <span class="r-badge tag tag-green">Contracts</span>
+        </a>
+        <a class="resource-item" href="https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/index.html" target="_blank">
+          <span class="r-icon">🔥</span>
+          <div class="r-content"><div class="r-title">PySpark SQL API Reference</div><div class="r-url">spark.apache.org/docs/latest/api/python/</div></div>
+          <span class="r-badge tag tag-yellow">PySpark</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/" target="_blank">
+          <span class="r-icon">🏗️</span>
+          <div class="r-content"><div class="r-title">Azure Data Architecture Guide</div><div class="r-url">learn.microsoft.com/en-us/azure/architecture/data-guide/</div></div>
+          <span class="r-badge tag tag-blue">Architecture</span>
+        </a>
+        <a class="resource-item" href="https://azure.microsoft.com/en-us/pricing/calculator/" target="_blank">
+          <span class="r-icon">💰</span>
+          <div class="r-content"><div class="r-title">Azure Pricing Calculator</div><div class="r-url">azure.microsoft.com/pricing/calculator/</div></div>
+          <span class="r-badge tag tag-yellow">Cost</span>
+        </a>
+        <a class="resource-item" href="https://techcommunity.microsoft.com/t5/microsoft-fabric-blog/bg-p/MicrosoftFabricBlog" target="_blank">
+          <span class="r-icon">📰</span>
+          <div class="r-content"><div class="r-title">Microsoft Fabric Tech Community Blog</div><div class="r-url">techcommunity.microsoft.com — Fabric Blog</div></div>
+          <span class="r-badge tag tag-purple">Updates</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/training/paths/get-started-fabric/" target="_blank">
+          <span class="r-icon">🎓</span>
+          <div class="r-content"><div class="r-title">Microsoft Learn: Get Started with Fabric (Free)</div><div class="r-url">learn.microsoft.com/training/paths/get-started-fabric/</div></div>
+          <span class="r-badge tag tag-green">Free</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/certifications/fabric-analytics-engineer-associate/" target="_blank">
+          <span class="r-icon">🏅</span>
+          <div class="r-content"><div class="r-title">DP-600: Fabric Analytics Engineer Certification</div><div class="r-url">learn.microsoft.com — DP-600 Exam</div></div>
+          <span class="r-badge tag tag-yellow">Cert</span>
+        </a>
+        <a class="resource-item" href="https://learn.microsoft.com/en-us/certifications/azure-data-engineer/" target="_blank">
+          <span class="r-icon">🏅</span>
+          <div class="r-content"><div class="r-title">DP-203: Azure Data Engineer Associate Certification</div><div class="r-url">learn.microsoft.com — DP-203 Exam</div></div>
+          <span class="r-badge tag tag-yellow">Cert</span>
+        </a>
+        <a class="resource-item" href="https://www.getdbt.com/blog/" target="_blank">
+          <span class="r-icon">🔧</span>
+          <div class="r-content"><div class="r-title">dbt Blog — SQL Transformation Patterns</div><div class="r-url">getdbt.com/blog</div></div>
+          <span class="r-badge tag tag-blue">SQL</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // ===== PANEL SWITCHING =====
+  function showPanel(id) {
+    document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('main').scrollTo ? document.getElementById('main').scrollTo(0,0) : window.scrollTo(0,0);
+    // sync top tab buttons
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const map = { overview: 0, pricing: 1, resources: 2 };
+    if (map[id] !== undefined) document.querySelectorAll('.tab-btn')[map[id]].classList.add('active');
+  }
+
+  function setActive(el) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+
+  // ===== ACCORDION =====
+  function toggleAcc(header) {
+    const body = header.nextElementSibling;
+    header.classList.toggle('open');
+    body.classList.toggle('open');
+  }
+
+  // ===== CHECKLIST =====
+  function toggleDone(input) {
+    const li = input.closest('li');
+    li.classList.toggle('done', input.checked);
+  }
+
+  // ===== PRICING CALCULATOR =====
+  function fmtUSD(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function calc() {
+    const fabricSku     = parseFloat(document.getElementById('fabric-sku').value) || 0;
+    const pbiUsers      = parseFloat(document.getElementById('pbi-users').value) || 0;
+    const adlsHot       = parseFloat(document.getElementById('adls-hot').value) || 0;
+    const adlsCool      = parseFloat(document.getElementById('adls-cool').value) || 0;
+    const adlsArchive   = parseFloat(document.getElementById('adls-archive').value) || 0;
+    const adlsEgress    = parseFloat(document.getElementById('adls-egress').value) || 0;
+    const adfRuns       = parseFloat(document.getElementById('adf-runs').value) || 0;
+    const adfDiu        = parseFloat(document.getElementById('adf-diu').value) || 0;
+    const adfShir       = parseFloat(document.getElementById('adf-shir').value) || 0;
+    const ehTu          = parseFloat(document.getElementById('eh-tu').value) || 0;
+    const ehCapture     = parseFloat(document.getElementById('eh-capture').value) || 0;
+    const sqlTier       = parseFloat(document.getElementById('sql-tier').value) || 0;
+    const synScan       = parseFloat(document.getElementById('syn-scan').value) || 0;
+    const monitorGb     = parseFloat(document.getElementById('monitor-gb').value) || 0;
+    const kvOps         = parseFloat(document.getElementById('kv-ops').value) || 0;
+    const bufferPct     = parseFloat(document.getElementById('buffer-pct').value) || 0;
+
+    const lines = [
+      { label: 'Fabric Capacity SKU',            val: fabricSku },
+      { label: 'Power BI PPU (' + pbiUsers + ' users × $20)', val: pbiUsers * 20 },
+      { label: 'ADLS Hot Storage (' + adlsHot + ' TB)',  val: adlsHot * 20 },
+      { label: 'ADLS Cool Storage (' + adlsCool + ' TB)', val: adlsCool * 9 },
+      { label: 'ADLS Archive Storage (' + adlsArchive + ' TB)', val: adlsArchive * 2 },
+      { label: 'Data Egress (' + adlsEgress + ' GB)',   val: adlsEgress * 0.08 },
+      { label: 'ADF Pipeline Runs (' + adfRuns + 'k)',  val: adfRuns * 1 },
+      { label: 'ADF Data Flow DIU-hrs (' + adfDiu + ')', val: adfDiu * 0.25 },
+      { label: 'ADF Self-Hosted IR (' + adfShir + ' cores, 24/7)', val: adfShir * 0.10 * 730 },
+      { label: 'Event Hubs TUs (' + ehTu + ' TU)',       val: ehTu * 22 },
+      { label: 'Event Hubs Capture (' + ehCapture + ' GB)', val: ehCapture * 0.028 },
+      { label: 'Azure SQL / Synapse',               val: sqlTier },
+      { label: 'Synapse Serverless (' + synScan + ' TB scanned)', val: synScan * 5 },
+      { label: 'Azure Monitor Logs (' + monitorGb + ' GB)', val: monitorGb * 2.30 },
+      { label: 'Key Vault Operations',              val: kvOps * 0.03 },
+    ];
+
+    const subtotal = lines.reduce((s, l) => s + l.val, 0);
+    const buffer = subtotal * (bufferPct / 100);
+    const total = subtotal + buffer;
+
+    const container = document.getElementById('calc-results');
+    container.innerHTML = lines.filter(l => l.val > 0).map(l =>
+      `<div class="result-row">
+        <span class="r-label">${l.label}</span>
+        <span class="r-val">${fmtUSD(l.val)}</span>
+      </div>`
+    ).join('') +
+    (buffer > 0 ? `<div class="result-row" style="color:var(--accent4)">
+      <span class="r-label">Contingency buffer (${bufferPct}%)</span>
+      <span class="r-val" style="color:var(--accent4)">${fmtUSD(buffer)}</span>
+    </div>` : '');
+
+    document.getElementById('calc-total').textContent = fmtUSD(total) + '/mo';
+  }
+
+  // Run on load
+  calc();
+</script>
+</body>
+</html>
